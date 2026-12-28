@@ -886,6 +886,16 @@ savesettings=1
             }
         }
 
+        // Cac trang cua chinh may chu dang cau hinh (vd /profile/ - trang ca nhan, lich su mua do) hien ngay trong WebView:
+        // nguoi choi dang nhap o do, khong nen bi day sang trinh duyet.
+        if (!string.IsNullOrWhiteSpace(serverUrl)
+            && Uri.TryCreate(serverUrl.TrimEnd('/') + "/", UriKind.Absolute, out var serverBase)
+            && Uri.TryCreate(uri, UriKind.Absolute, out var target)
+            && target.Scheme == serverBase.Scheme && target.Host.Equals(serverBase.Host, StringComparison.OrdinalIgnoreCase) && target.Port == serverBase.Port)
+        {
+            return false;
+        }
+
         // Moi link khac click tren on-launcher (link ngoai, bai viet, GitHub, Discord, v.v.) deu mo tren Default Browser
         return true;
     }
